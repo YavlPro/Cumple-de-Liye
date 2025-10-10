@@ -4,6 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feliz Cumpleaños Liye ✨</title>
+    <!-- Meta SEO & Social -->
+    <meta name="description" content="Página de cumpleaños para Liye: fotos, música y mensajes con mucho amor.">
+    <link rel="canonical" href="https://yavlpro.github.io/Cumple-de-Liye/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yavlpro.github.io/Cumple-de-Liye/">
+    <meta property="og:title" content="Feliz Cumpleaños, Liye ✨">
+    <meta property="og:description" content="Una sorpresa con fotos, música y mucho amor.">
+    <meta property="og:image" content="https://yavlpro.github.io/Cumple-de-Liye/assets/images/04%20ustedes%20dos%20con%20pastel%20FOTO%20PRINCIPAL.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Feliz Cumpleaños, Liye ✨">
+    <meta name="twitter:description" content="Una sorpresa con fotos, música y mucho amor.">
+    <meta name="twitter:image" content="https://yavlpro.github.io/Cumple-de-Liye/assets/images/04%20ustedes%20dos%20con%20pastel%20FOTO%20PRINCIPAL.jpg">
+    <meta name="theme-color" content="#ff1493">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    
+    <!-- Perf: preconnect fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap');
         
@@ -357,6 +377,26 @@
             transform: scale(1.1);
         }
 
+        /* Floating action buttons */
+        .fab {
+            position: fixed;
+            right: 20px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: none;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: rgba(255, 20, 147, 0.9);
+            box-shadow: 0 10px 20px rgba(0,0,0,.25);
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .fab:hover { transform: translateY(-2px); }
+        .fab-share { bottom: 90px; }
+        .fab-qr { bottom: 28px; }
+
         .final-message {
             text-align: center;
             margin: 60px 0;
@@ -467,14 +507,14 @@
 
         <!-- Foto principal -->
         <section class="main-photo">
-            <img src="assets/images/04%20ustedes%20dos%20con%20pastel%20FOTO%20PRINCIPAL.jpg" alt="Liye y Yerikson celebrando con el pastel de cumpleaños">
+            <img src="assets/images/04%20ustedes%20dos%20con%20pastel%20FOTO%20PRINCIPAL.jpg" alt="Liye y Yerikson celebrando con el pastel de cumpleaños" decoding="async">
         </section>
 
         <!-- Mensaje principal -->
         <section class="message-section">
             <h3 class="message-title">Para mi hermana ejemplar</h3>
             <div class="message-photos">
-                <img src="assets/images/03%20con%20sobrina%20rocio%20y%20el%20carro.jpg" alt="Liye con su sobrina Rocío y el carro familiar">
+                <img src="assets/images/03%20con%20sobrina%20rocio%20y%20el%20carro.jpg" alt="Liye con su sobrina Rocío y el carro familiar" loading="lazy" decoding="async">
             </div>
             <p class="message-text">
                 Querida Liye, en este día tan especial quiero decirte que estoy inmensamente orgulloso de la mujer extraordinaria que eres. Eres una hermana ejemplar, con un corazón noble y humilde, siempre serena y llena de sabiduría. Tu fortaleza como madre se refleja en el increíble joven que has formado: Nelson, quien ahora nos llena de orgullo en el Liceo Militar Jáuregui.
@@ -482,7 +522,7 @@
                 Eres el pilar de nuestra familia, irradiando amor y uniendo a todos con tu dulzura. Tu capacidad de amar y cuidar a cada uno de nosotros es algo que admiro profundamente. Que este nuevo año de vida esté lleno de bendiciones, alegrías y todos tus sueños hechos realidad.
             </p>
             <div class="message-photos">
-                <img src="assets/images/05%20familia%20varela%20completa%20con%20globos.jpg" alt="Familia Varela reunida celebrando con globos">
+                <img src="assets/images/05%20familia%20varela%20completa%20con%20globos.jpg" alt="Familia Varela reunida celebrando con globos" loading="lazy" decoding="async">
             </div>
         </section>
 
@@ -493,27 +533,27 @@
             <h3 class="gallery-title">Momentos Inolvidables 📸</h3>
             <div class="photo-grid">
                 <div class="photo-item">
-                    <img src="assets/images/01%20Yely%20radiante%20en%20naturaleza.jpg" alt="Liye disfrutando de la naturaleza" loading="lazy">
+                    <img src="assets/images/01%20Yely%20radiante%20en%20naturaleza.jpg" alt="Liye disfrutando de la naturaleza" loading="lazy" decoding="async">
                     <div class="photo-caption">Tu sonrisa ilumina cualquier paisaje, Liye 🌿</div>
                 </div>
 
                 <div class="photo-item">
-                    <img src="assets/images/02%20con%20papa%20amado%20y%20nelson%20pequeno.jpg" alt="Liye con su papá Amado y Nelson de pequeño" loading="lazy">
+                    <img src="assets/images/02%20con%20papa%20amado%20y%20nelson%20pequeno.jpg" alt="Liye con su papá Amado y Nelson de pequeño" loading="lazy" decoding="async">
                     <div class="photo-caption">Tres generaciones celebrándote, Liye 👨‍👨‍👦</div>
                 </div>
 
                 <div class="photo-item">
-                    <img src="assets/images/03%20con%20sobrina%20rocio%20y%20el%20carro.jpg" alt="Liye junto a su sobrina Rocío" loading="lazy">
+                    <img src="assets/images/03%20con%20sobrina%20rocio%20y%20el%20carro.jpg" alt="Liye junto a su sobrina Rocío" loading="lazy" decoding="async">
                     <div class="photo-caption">Una tía llena de amor, Liye 👩‍👧</div>
                 </div>
 
                 <div class="photo-item">
-                    <img src="assets/images/05%20familia%20varela%20completa%20con%20globos.jpg" alt="La familia Varela reunida celebrando" loading="lazy">
+                    <img src="assets/images/05%20familia%20varela%20completa%20con%20globos.jpg" alt="La familia Varela reunida celebrando" loading="lazy" decoding="async">
                     <div class="photo-caption">Unidos para celebrar tu vida 👨‍👩‍👧‍👦</div>
                 </div>
 
                 <div class="photo-item">
-                    <img src="assets/images/06%20con%20pedrito%20en%20las%20montanas.jpg" alt="Liye con Pedrito en las montañas" loading="lazy">
+                    <img src="assets/images/06%20con%20pedrito%20en%20las%20montanas.jpg" alt="Liye con Pedrito en las montañas" loading="lazy" decoding="async">
                     <div class="photo-caption">Compartiendo aventuras en familia 🏔</div>
                 </div>
 
@@ -577,6 +617,10 @@
             <p class="signature">Con todo mi amor,<br>Tu hermano Yerikson 💕</p>
         </section>
     </div>
+
+    <!-- Floating actions -->
+    <button class="fab fab-share" id="shareBtn" title="Compartir">🔗</button>
+    <a class="fab fab-qr" href="qr.html" title="Código QR" aria-label="Código QR">🧾</a>
 
     <script>
         // Crear estrellas
@@ -676,6 +720,27 @@
                 button.style.animation = 'pulse 1s infinite';
                 button.innerHTML = '🎵 ¡Activa la música!';
             }, 2000);
+
+            // Share button
+            const shareBtn = document.getElementById('shareBtn');
+            const shareData = {
+                title: 'Feliz Cumpleaños, Liye ✨',
+                text: 'Una sorpresa con fotos, música y mucho amor',
+                url: 'https://yavlpro.github.io/Cumple-de-Liye/'
+            };
+            shareBtn.addEventListener('click', async () => {
+                if (navigator.share) {
+                    try { await navigator.share(shareData); } catch (e) { /* cancel */ }
+                } else {
+                    try {
+                        await navigator.clipboard.writeText(shareData.url);
+                        shareBtn.textContent = '✅';
+                        setTimeout(() => shareBtn.textContent = '🔗', 1200);
+                    } catch {
+                        window.open(shareData.url, '_blank');
+                    }
+                }
+            });
         });
 
         // Efecto de nieve de corazones al hacer click
@@ -700,3 +765,4 @@
     </script>
 </body>
 </html>
+ </html>
