@@ -1,1 +1,702 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Liye ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff1493, #000000, #ff69b4, #2d0a2d);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .stars,
+        .floating-hearts,
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 20px;
+            animation: floatUp 6s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin: 50px 0;
+            animation: fadeInDown 2s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 20, 147, 0.5);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 20, 147, 0.5); }
+            to { text-shadow: 0 0 40px rgba(255, 20, 147, 1), 0 0 60px rgba(255, 105, 180, 0.8); }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #ff69b4;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .main-photo {
+            text-align: center;
+            margin: 50px 0;
+            animation: fadeInUp 2s ease 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-photo img {
+            max-width: 500px;
+            width: 100%;
+            border-radius: 20px;
+            border: 5px solid #ff1493;
+            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .main-photo img:hover {
+            transform: scale(1.05);
+        }
+
+        .message-section {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 50px 0;
+            border: 2px solid #ff1493;
+            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.2);
+            animation: fadeIn 2s ease 1s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .message-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: #ff1493;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .message-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            text-align: justify;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .message-photos {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .message-photos img {
+            max-width: 360px;
+            width: 100%;
+            border-radius: 20px;
+            border: 4px solid #ff69b4;
+            box-shadow: 0 15px 30px rgba(255, 20, 147, 0.25);
+        }
+
+        .gallery {
+            margin: 60px 0;
+        }
+
+        .gallery-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            text-align: center;
+            color: #ff1493;
+            margin-bottom: 40px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(255, 20, 147, 0.3);
+            transition: transform 0.3s ease;
+            animation: slideIn 1s ease forwards;
+            opacity: 0;
+        }
+
+        .photo-item:nth-child(1) { animation-delay: 0.2s; }
+        .photo-item:nth-child(2) { animation-delay: 0.4s; }
+        .photo-item:nth-child(3) { animation-delay: 0.6s; }
+        .photo-item:nth-child(4) { animation-delay: 0.8s; }
+        .photo-item:nth-child(5) { animation-delay: 1s; }
+        .photo-item:nth-child(6) { animation-delay: 1.2s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .family-section {
+            background: rgba(255, 20, 147, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 50px 0;
+            border: 2px solid rgba(255, 105, 180, 0.5);
+        }
+
+        .family-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8em;
+            color: #ff1493;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .family-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .member {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 105, 180, 0.3);
+        }
+
+        .member h4 {
+            color: #ff69b4;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .member p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95em;
+        }
+
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: explode 2s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(2);
+            }
+        }
+
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 20, 147, 0.8);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            background: rgba(255, 20, 147, 1);
+            transform: scale(1.1);
+        }
+
+        .final-message {
+            text-align: center;
+            margin: 60px 0;
+            padding: 40px;
+            background: rgba(255, 20, 147, 0.1);
+            border-radius: 25px;
+            border: 2px solid #ff1493;
+        }
+
+        .final-message h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: #ff1493;
+            margin-bottom: 20px;
+        }
+
+        .final-message p {
+            font-size: 1.4em;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            color: #ff69b4;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .message-section {
+                padding: 25px;
+            }
+            
+            .message-text {
+                font-size: 1.1em;
+            }
+            
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .balloon {
+            position: absolute;
+            width: 20px;
+            height: 25px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            width: 1px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            left: 50%;
+            bottom: -30px;
+        }
+
+        .balloon:nth-child(1) { background: #ff1493; top: 10%; left: 5%; animation-delay: 0s; }
+        .balloon:nth-child(2) { background: #ff69b4; top: 20%; left: 90%; animation-delay: 1s; }
+        .balloon:nth-child(3) { background: #ffffff; top: 60%; left: 3%; animation-delay: 2s; }
+        .balloon:nth-child(4) { background: #ff1493; top: 70%; left: 95%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrellas animadas -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts" id="hearts"></div>
+    
+    <!-- Fuegos artificiales -->
+    <div class="fireworks" id="fireworks"></div>
+
+    <!-- Globos -->
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <!-- Control de música -->
+    <button class="music-control" onclick="toggleMusic()">🎵 Música</button>
+
+    <!-- Audio -->
+    <audio id="backgroundMusic" loop>
+        <source src="assets/audio/Diomedes%20D%C3%ADaz%20-%20Tu%20Cumplea%C3%B1os%20%20(Letra%20Oficial)(MP3_160K).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Encabezado principal -->
+        <header class="header">
+            <h1 class="main-title">¡Feliz Cumpleaños!</h1>
+            <h2 class="subtitle">Liye Marilin Varela Labrador</h2>
+            <p class="date">10 de Octubre - Un día muy especial ✨</p>
+        </header>
+
+        <!-- Foto principal -->
+        <section class="main-photo">
+            <img src="assets/images/04%20ustedes%20dos%20con%20pastel%20FOTO%20PRINCIPAL.jpg" alt="Liye y Yerikson celebrando con el pastel de cumpleaños">
+        </section>
+
+        <!-- Mensaje principal -->
+        <section class="message-section">
+            <h3 class="message-title">Para mi hermana ejemplar</h3>
+            <div class="message-photos">
+                <img src="assets/images/03%20con%20sobrina%20rocio%20y%20el%20carro.jpg" alt="Liye con su sobrina Rocío y el carro familiar">
+            </div>
+            <p class="message-text">
+                Querida Liye, en este día tan especial quiero decirte que estoy inmensamente orgulloso de la mujer extraordinaria que eres. Eres una hermana ejemplar, con un corazón noble y humilde, siempre serena y llena de sabiduría. Tu fortaleza como madre se refleja en el increíble joven que has formado: Nelson, quien ahora nos llena de orgullo en el Liceo Militar Jáuregui.
+                <br><br>
+                Eres el pilar de nuestra familia, irradiando amor y uniendo a todos con tu dulzura. Tu capacidad de amar y cuidar a cada uno de nosotros es algo que admiro profundamente. Que este nuevo año de vida esté lleno de bendiciones, alegrías y todos tus sueños hechos realidad.
+            </p>
+            <div class="message-photos">
+                <img src="assets/images/05%20familia%20varela%20completa%20con%20globos.jpg" alt="Familia Varela reunida celebrando con globos">
+            </div>
+        </section>
+
+        
+
+        <!-- Galería de fotos -->
+        <section class="gallery">
+            <h3 class="gallery-title">Momentos Inolvidables 📸</h3>
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img src="assets/images/01%20Yely%20radiante%20en%20naturaleza.jpg" alt="Liye disfrutando de la naturaleza" loading="lazy">
+                    <div class="photo-caption">Tu sonrisa ilumina cualquier paisaje, Liye 🌿</div>
+                </div>
+
+                <div class="photo-item">
+                    <img src="assets/images/02%20con%20papa%20amado%20y%20nelson%20pequeno.jpg" alt="Liye con su papá Amado y Nelson de pequeño" loading="lazy">
+                    <div class="photo-caption">Tres generaciones celebrándote, Liye 👨‍👨‍👦</div>
+                </div>
+
+                <div class="photo-item">
+                    <img src="assets/images/03%20con%20sobrina%20rocio%20y%20el%20carro.jpg" alt="Liye junto a su sobrina Rocío" loading="lazy">
+                    <div class="photo-caption">Una tía llena de amor, Liye 👩‍👧</div>
+                </div>
+
+                <div class="photo-item">
+                    <img src="assets/images/05%20familia%20varela%20completa%20con%20globos.jpg" alt="La familia Varela reunida celebrando" loading="lazy">
+                    <div class="photo-caption">Unidos para celebrar tu vida 👨‍👩‍👧‍👦</div>
+                </div>
+
+                <div class="photo-item">
+                    <img src="assets/images/06%20con%20pedrito%20en%20las%20montanas.jpg" alt="Liye con Pedrito en las montañas" loading="lazy">
+                    <div class="photo-caption">Compartiendo aventuras en familia 🏔</div>
+                </div>
+
+                <div class="photo-item">
+                    <img src="assets/images/07%20celebracion%20con%20mama%20lucerito%20y%20rocio.jpg" alt="Celebración con mamá, Lucerito y Rocío">
+                    <div class="photo-caption">Celebrando junto a mamá, Lucerito y Rocío 🎉</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de familia -->
+        <section class="family-section">
+            <h3 class="family-title">Tu Familia que te Ama 💕</h3>
+            <div class="family-members">
+                <div class="member">
+                    <h4>👦 Nelson Yoneiber</h4>
+                    <p>Tu hijo amado, orgullo del Liceo Militar</p>
+                </div>
+                <div class="member">
+                    <h4>👨 Nelson Zambrano</h4>
+                    <p>Tu esposo y compañero de vida</p>
+                </div>
+                <div class="member">
+                    <h4>👨 Yerikson Varela</h4>
+                    <p>Tu hermano que te ama y admira</p>
+                </div>
+                <div class="member">
+                    <h4>👨 Jhonny Jesús Varela</h4>
+                    <p>Tu hermano Yony, siempre presente</p>
+                </div>
+                <div class="member">
+                    <h4>👨 Argenis Javier Varela</h4>
+                    <p>Tu hermano Javier, parte del amor</p>
+                </div>
+                <div class="member">
+                    <h4>👧 María de los Ángeles</h4>
+                    <p>Tu hermana pequeña y angelical</p>
+                </div>
+                <div class="member">
+                    <h4>👧 Rocío Varela</h4>
+                    <p>Tu sobrina adorada que te quiere</p>
+                </div>
+                <div class="member">
+                    <h4>👩 Lucerito Moncada</h4>
+                    <p>Tu cuñada querida y amiga</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mensaje final -->
+        <section class="final-message">
+            <h3>Que este nuevo año te traiga...</h3>
+            <p>
+                ✨ Mucha salud y felicidad<br>
+                🌟 Todos tus sueños cumplidos<br>
+                💖 Amor infinito de tu familia<br>
+                🙏 Bendiciones cada día<br>
+                🎉 Motivos para sonreír siempre<br>
+                🌺 La paz y tranquilidad que mereces
+            </p>
+            <p class="signature">Con todo mi amor,<br>Tu hermano Yerikson 💕</p>
+        </section>
+    </div>
+
+    <script>
+        // Crear estrellas
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Crear corazones flotantes
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 1000);
+        }
+
+        // Crear fuegos artificiales
+        function createFireworks() {
+            const fireworksContainer = document.getElementById('fireworks');
+            setInterval(() => {
+                for (let i = 0; i < 12; i++) {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.top = Math.random() * 100 + '%';
+                    firework.style.background = 'hsl(' + (Math.random() * 360) + ', 100%, 60%)';
+                    fireworksContainer.appendChild(firework);
+                    
+                    setTimeout(() => {
+                        firework.remove();
+                    }, 2000);
+                }
+            }, 3000);
+        }
+
+    // Control de música real
+    const backgroundMusic = document.getElementById('backgroundMusic');
+    let musicPlaying = false;
+        function toggleMusic() {
+            const button = document.querySelector('.music-control');
+            musicPlaying = !musicPlaying;
+            
+            if (musicPlaying) {
+                button.innerHTML = '🎵 Pausar';
+                button.style.background = 'rgba(255, 105, 180, 0.8)';
+                backgroundMusic.play().catch(() => {
+                    // Si el navegador bloquea la reproducción automática mostramos un aviso
+                    button.innerHTML = '🎵 ¡Activa la música!';
+                });
+            } else {
+                button.innerHTML = '🎵 Música';
+                button.style.background = 'rgba(255, 20, 147, 0.8)';
+                backgroundMusic.pause();
+            }
+        }
+
+        // Efecto de scroll suave para las fotos
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.photo-item').forEach(item => {
+                observer.observe(item);
+            });
+        }
+
+        // Inicializar todo
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            createFloatingHearts();
+            createFireworks();
+            observeElements();
+            
+            // Mensaje de inicio automático
+            setTimeout(() => {
+                const button = document.querySelector('.music-control');
+                button.style.animation = 'pulse 1s infinite';
+                button.innerHTML = '🎵 ¡Activa la música!';
+            }, 2000);
+        });
+
+        // Efecto de nieve de corazones al hacer click
+        document.addEventListener('click', function(e) {
+            for (let i = 0; i < 6; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '💖';
+                heart.style.position = 'fixed';
+                heart.style.left = e.clientX + 'px';
+                heart.style.top = e.clientY + 'px';
+                heart.style.fontSize = '20px';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '9999';
+                heart.style.animation = 'floatUp 2s ease-out forwards';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
